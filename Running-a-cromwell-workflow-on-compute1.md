@@ -1,5 +1,8 @@
 # Running a cromwell workflow on compute1 
 
+These are instructions on how you would run a WDL workflow with cromwell on WashU's compute cluster. **See the full files [here](https://github.com/evelyn-schmidt/evelyn-wiki/tree/main/cromwell-compute1).**
+
+
 ## Setting up the run
 
 find some place to store wkdir
