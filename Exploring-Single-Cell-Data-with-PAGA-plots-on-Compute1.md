@@ -309,7 +309,7 @@ Make sure you are in the dir that you want to save and access your notebooks in
 ```bash
 tmux new -s paga
 
-LSF_DOCKER_VOLUMES='/storage1/fs1/tfehnige/Active:/storage1/fs1/tfehnige/Active NB_USER=$USER XDG_CACHE_HOME=some/place/for/cache/jupyter/.cache JUPYTER_ENABLE_LAB=True LSF_DOCKER_PORTS='8888:8888' PATH="/opt/conda/bin:$PATH" bsub -G compute-oncology -Is -q general-interactive -M 128G -R 'select[port8888=1 && mem>128G] rusage[mem=128G]' -a 'docker(rnakato/shortcake:1.2.0)' jupyter-lab --ip=0.0.0.0 --NotebookApp.allow_origin=*
+LSF_DOCKER_VOLUMES='/storage1/fs1/tfehnige/Active:/storage1/fs1/tfehnige/Active NB_USER=$USER XDG_CACHE_HOME=some/place/for/cache/jupyter/.cache JUPYTER_ENABLE_LAB=True LSF_DOCKER_PORTS='8888:8888' PATH="/opt/conda/bin:$PATH" bsub -G compute-oncology -Is -q general-interactive -M 128G -R 'select[port8888=1 && mem>128G] rusage[mem=128G]' -a 'docker(rnakato/shortcake:2.0.0)' jupyter-lab --ip=0.0.0.0 --NotebookApp.allow_origin=*
 ```
 
 Copy and paste into your browser the link given after this Docker has been downloaded (it will take around a half an hour to an hour)
