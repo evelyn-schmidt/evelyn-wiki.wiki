@@ -127,7 +127,7 @@ So the first way to use a docker is interactively. This means that you are using
 Lets produce some plots in an interactive docker session. First load the docker:
 
 ```bash
-LSF_DOCKER_VOLUMES='/storage1/fs1/tfehnige/Active:/storage1/fs1/tfehnige/Active bsub -Is -G compute/ -q general-interactive -n 1 -M 64GB -R 'rusage[mem=64GB] span[hosts=1]' -a 'docker('evelyns2000/foltz_tools')' /bin/bash
+LSF_DOCKER_VOLUMES='/storage1/fs1/tfehnige/Active:/storage1/fs1/tfehnige/Active' bsub -Is -G compute/ -q general-interactive -n 1 -M 64GB -R 'rusage[mem=64GB] span[hosts=1]' -a 'docker('evelyns2000/foltz_tools')' /bin/bash
 ```
 
 We will use a docker I built but there are a TON of dockers that have a lot of other tools — basically there is a docker for every typical bioinformatics process. This docker might take a bit to load, dockers with fewer tools may be faster. As you can see from the docker command there is way to specify cores and memory allocated — this is important when you are running computationally heavy jobs but for now these numbers are plenty. 
@@ -249,7 +249,7 @@ plt.close()
 So now we have a script and we want to tell compute1 to execute it. Here is how:
 
 ```bash
-LSF_DOCKER_VOLUMES='/storage1/fs1/tfehnige/Active:/storage1/fs1/tfehnige/Active bsub -G compute/ -q general-interactive -oo out.log -eo err.log -n 1 -M 64GB -R 'rusage[mem=64GB] span[hosts=1]' -a 'docker('evelyns2000/foltz_tools')' python3 paga_plot_script.py
+LSF_DOCKER_VOLUMES='/storage1/fs1/tfehnige/Active:/storage1/fs1/tfehnige/Active bsub -G compute/' -q general-interactive -oo out.log -eo err.log -n 1 -M 64GB -R 'rusage[mem=64GB] span[hosts=1]' -a 'docker('evelyns2000/foltz_tools')' python3 paga_plot_script.py
 ```
 
 Our bsub command looks very similar to when we tried an interactive job. The things that are different are that there is no `-Is` flag, there are two new flags `-oo out.log -eo err.log` which denote files where output goes to and the status of the job is kept track of (this is where you will go to look if something goes wrong), and finally the command ends with the `python3 paga_plot_script.py` which executes our script.
@@ -309,7 +309,7 @@ Make sure you are in the dir that you want to save and access your notebooks in
 ```bash
 tmux new -s paga
 
-LSF_DOCKER_VOLUMES='/storage1/fs1/tfehnige/Active:/storage1/fs1/tfehnige/Active NB_USER=$USER XDG_CACHE_HOME=some/place/for/cache/jupyter/.cache JUPYTER_ENABLE_LAB=True LSF_DOCKER_PORTS='8888:8888' PATH="/opt/conda/bin:$PATH" bsub -G compute-oncology -Is -q general-interactive -M 128G -R 'select[port8888=1 && mem>128G] rusage[mem=128G]' -a 'docker(rnakato/shortcake:2.0.0)' jupyter-lab --ip=0.0.0.0 --NotebookApp.allow_origin=*
+LSF_DOCKER_VOLUMES='/storage1/fs1/tfehnige/Active:/storage1/fs1/tfehnige/Active' NB_USER=$USER XDG_CACHE_HOME=some/place/for/cache/jupyter/.cache JUPYTER_ENABLE_LAB=True LSF_DOCKER_PORTS='8888:8888' PATH="/opt/conda/bin:$PATH" bsub -G compute-oncology -Is -q general-interactive -M 128G -R 'select[port8888=1 && mem>128G] rusage[mem=128G]' -a 'docker(rnakato/shortcake:2.0.0)' jupyter-lab --ip=0.0.0.0 --NotebookApp.allow_origin=*
 ```
 
 Copy and paste into your browser the link given after this Docker has been downloaded (it will take around a half an hour to an hour)
