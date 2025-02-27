@@ -52,11 +52,23 @@ Example: A standard DNA purification protocol results un fragements with an aver
 ## ASK ABOUT THIS ONE
 P(100, 2) = 2^100e^(-2)/100! 
 
-  - binomial
+  - binomial: A discrete probability distribution to describe the number of successes in a sequence of n independent experiments. The binomial distribution is frequently used to model the number of successes in a sample of size n drawn with replacement from a population of size N. Probability mass function (a coin toss)
+
+## ASK ABOUT THIS ONE
+Example: A CpG site is 50% methylated. Using bisulfite sequencing, I collected 4 reads showing methylated CpG, and 3 reads showing unmethylated CpG. What’s the probability of seeing this?
+
+P(4, 7, 0.5) = (7 take 4) 0.5^4 (1 - 0.5)^(7-4) = 0.273 
+
+What is the p-value of seeing this?
+
   - negative binomial
   - multinomial
   - extreme
   - discrete vs continuous
+  - Hypergeometric Distribution
+<img width="799" alt="Hypergeometric Distribution" src="https://github.com/user-attachments/assets/b3182ee4-2177-4726-a94d-6cf802593932" />
+<img width="778" alt="Hypergeometric Distribution Example" src="https://github.com/user-attachments/assets/2ec6d516-1fa6-4a34-a69b-850ecd8f6430" />
+
 
 <img width="797" alt="examples of distributions" src="https://github.com/user-attachments/assets/8a695be0-18cb-4c21-8155-e43442da5adf" />
 
