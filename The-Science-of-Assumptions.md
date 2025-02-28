@@ -61,6 +61,10 @@ P(4, 7, 0.5) = (7 take 4) 0.5^4 (1 - 0.5)^(7-4) = 0.273
 
 What is the p-value of seeing this?
 
+Example: After alignment, a particular base is covered by 7 reads. If the accuracy of the platform is 85%, the errors are equally distributed among the 3 types of "wrong" bases, and you only make a base call if 4 or more of the reads agree, then what is the probability of call that base correctly and ot making a "no call" or an incorrect call?
+
+The probability of getting a set number of correct calls in a number of trails follows the binomial distribution. We want the porbabilitt of making > or equal to 4 correct calls in 7 trials
+
   - negative binomial
   - multinomial
   - extreme
@@ -78,4 +82,10 @@ What is the p-value of seeing this?
 
 - Bayes' rule
 
+# Sequencing Technologies 
+
+# Homology
+**homologs**: genes/sequences sharing a common origin (two things either are or are not homologs)
+**orthologs**: genes orginated from a single ancestral gene in the last common ancestor of the compared genomes; genes related via speciation (we assume that ortholog genes have similar function BUT that isn't always true)
+**paralogs**: genes related via duplication
 
